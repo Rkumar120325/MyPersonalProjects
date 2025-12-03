@@ -1,0 +1,199 @@
+<html>
+<body>
+<pre>
+<h1>µVision Build Log</h1>
+<h2>Tool Versions:</h2>
+IDE-Version: µVision V5.38.0.0
+Copyright (C) 2022 ARM Ltd and ARM Germany GmbH. All rights reserved.
+License Information: werfkfdsj jkk, kjkjfk, LIC=FYKYW-QEL7J-DYCV3-A4SW0-6GJ9J-3G76R
+ 
+Tool Versions:
+Toolchain:       MDK-ARM Plus  Version: 5.38.0.0
+Toolchain Path:  C:\Keil_v5\ARM\ARMCLANG\Bin
+C Compiler:      ArmClang.exe V6.19
+Assembler:       Armasm.exe V6.19
+Linker/Locator:  ArmLink.exe V6.19
+Library Manager: ArmAr.exe V6.19
+Hex Converter:   FromElf.exe V6.19
+CPU DLL:         SARMCM3.DLL V5.38.0.0
+Dialog DLL:      DARMSTM.DLL V1.69.1.0
+Target DLL:      STLink\ST-LINKIII-KEIL_SWO.dll V3.1.0.0
+Dialog DLL:      TARMSTM.DLL V1.67.1.0
+ 
+<h2>Project:</h2>
+G:\STM32\STM103\spi\UART\stm1.uvprojx
+Project File Date:  09/16/2024
+
+<h2>Output:</h2>
+*** Using Compiler 'V6.19', folder: 'C:\Keil_v5\ARM\ARMCLANG\Bin'
+Rebuild target 'Target 1'
+int.c(71): error: unknown type name 'uint32_t'
+void NVIC_PriorityGroupConfig(uint32_t NVIC_PriorityGroup)
+                              ^
+int.c(77): error: use of undeclared identifier 'SCB'
+  SCB->AIRCR = AIRCR_VECTKEY_MASK | NVIC_PriorityGroup;
+  ^
+int.c(77): error: use of undeclared identifier 'uint32_t'
+  SCB->AIRCR = AIRCR_VECTKEY_MASK | NVIC_PriorityGroup;
+               ^
+int.c(22): note: expanded from macro 'AIRCR_VECTKEY_MASK'
+#define AIRCR_VECTKEY_MASK    ((uint32_t)0x05FA0000)
+                                ^
+int.c(87): error: unknown type name 'NVIC_InitTypeDef'
+void NVIC_Init(NVIC_InitTypeDef* NVIC_InitStruct)
+               ^
+int.c(89): error: use of undeclared identifier 'uint32_t'
+  uint32_t tmppriority = 0x00, tmppre = 0x00, tmpsub = 0x0F;
+  ^
+int.c(96): error: use of undeclared identifier 'DISABLE'
+  if (NVIC_InitStruct->NVIC_IRQChannelCmd != DISABLE)
+                                             ^
+int.c(99): error: use of undeclared identifier 'tmppriority'
+    tmppriority = (0x700 - ((SCB->AIRCR) & (uint32_t)0x700))>> 0x08;
+    ^
+int.c(99): error: use of undeclared identifier 'SCB'
+    tmppriority = (0x700 - ((SCB->AIRCR) & (uint32_t)0x700))>> 0x08;
+                             ^
+int.c(99): error: use of undeclared identifier 'uint32_t'
+    tmppriority = (0x700 - ((SCB->AIRCR) & (uint32_t)0x700))>> 0x08;
+                                            ^
+int.c(100): error: use of undeclared identifier 'tmppre'
+    tmppre = (0x4 - tmppriority);
+    ^
+int.c(100): error: use of undeclared identifier 'tmppriority'
+    tmppre = (0x4 - tmppriority);
+                    ^
+int.c(101): error: use of undeclared identifier 'tmpsub'
+    tmpsub = tmpsub >> tmppriority;
+    ^
+int.c(101): error: use of undeclared identifier 'tmpsub'
+    tmpsub = tmpsub >> tmppriority;
+             ^
+int.c(101): error: use of undeclared identifier 'tmppriority'
+    tmpsub = tmpsub >> tmppriority;
+                       ^
+int.c(103): error: use of undeclared identifier 'tmppriority'
+    tmppriority = (uint32_t)NVIC_InitStruct->NVIC_IRQChannelPreemptionPriority << tmppre;
+    ^
+int.c(103): error: use of undeclared identifier 'uint32_t'
+    tmppriority = (uint32_t)NVIC_InitStruct->NVIC_IRQChannelPreemptionPriority << tmppre;
+                   ^
+int.c(104): error: use of undeclared identifier 'tmppriority'
+    tmppriority |=  NVIC_InitStruct->NVIC_IRQChannelSubPriority & tmpsub;
+    ^
+int.c(104): error: use of undeclared identifier 'tmpsub'
+    tmppriority |=  NVIC_InitStruct->NVIC_IRQChannelSubPriority & tmpsub;
+                                                                  ^
+int.c(105): error: use of undeclared identifier 'tmppriority'
+    tmppriority = tmppriority << 0x04;
+    ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+20 errors generated.
+compiling int.c...
+main.c(129): error: expected identifier or '('
+  SPI_InitStructure.SPI_Direction = SPI_Direction_1Line_Tx;
+                   ^
+main.c(130): error: expected identifier or '('
+  SPI_InitStructure.SPI_Mode = SPI_Mode_Master;
+                   ^
+main.c(131): error: expected identifier or '('
+  SPI_InitStructure.SPI_DataSize = SPI_DataSize_8b;
+                   ^
+main.c(132): error: expected identifier or '('
+  SPI_InitStructure.SPI_CPOL = SPI_CPOL_Low;
+                   ^
+main.c(133): error: expected identifier or '('
+  SPI_InitStructure.SPI_CPHA = SPI_CPHA_2Edge;
+                   ^
+main.c(134): error: expected identifier or '('
+  SPI_InitStructure.SPI_NSS = SPI_NSS_Soft;
+                   ^
+main.c(135): error: expected identifier or '('
+  SPI_InitStructure.SPI_BaudRatePrescaler = SPI_BaudRatePrescaler_4;
+                   ^
+main.c(136): error: expected identifier or '('
+  SPI_InitStructure.SPI_FirstBit = SPI_FirstBit_MSB;
+                   ^
+main.c(137): error: expected identifier or '('
+  SPI_InitStructure.SPI_CRCPolynomial = 7;
+                   ^
+main.c(138): error: unexpected type name 'SPI_InitStructure': expected expression
+  SPI_Init(SPI_MASTER, &SPI_InitStructure);
+                        ^
+main.c(141): error: expected identifier or '('
+  SPI_InitStructure.SPI_Direction = SPI_Direction_1Line_Rx;
+                   ^
+main.c(142): error: expected identifier or '('
+  SPI_InitStructure.SPI_Mode = SPI_Mode_Slave;
+                   ^
+main.c(143): error: unexpected type name 'SPI_InitStructure': expected expression
+  SPI_Init(SPI_SLAVE, &SPI_InitStructure);
+                       ^
+main.c(242): error: use of undeclared identifier 'SPI3_IRQn'; did you mean 'SPI1_IRQn'?
+  NVIC_InitStructure.NVIC_IRQChannel = SPI_MASTER_IRQn;
+                                       ^~~~~~~~~~~~~~~
+                                       SPI1_IRQn
+./platform_config.h(68): note: expanded from macro 'SPI_MASTER_IRQn'
+  #define SPI_MASTER_IRQn              SPI3_IRQn
+                                       ^
+../Libraries/Device/Include\stm32f10x.h(222): note: 'SPI1_IRQn' declared here
+  SPI1_IRQn                   = 35,     /*!< SPI1 global Interrupt                                */
+  ^
+main.c(249): error: use of undeclared identifier 'SPI2_IRQn'; did you mean 'SPI1_IRQn'?
+  NVIC_InitStructure.NVIC_IRQChannel = SPI_SLAVE_IRQn;
+                                       ^~~~~~~~~~~~~~
+                                       SPI1_IRQn
+./platform_config.h(77): note: expanded from macro 'SPI_SLAVE_IRQn'
+  #define SPI_SLAVE_IRQn               SPI2_IRQn
+                                       ^
+../Libraries/Device/Include\stm32f10x.h(222): note: 'SPI1_IRQn' declared here
+  SPI1_IRQn                   = 35,     /*!< SPI1 global Interrupt                                */
+  ^
+15 errors generated.
+compiling main.c...
+compiling gpio.c...
+compiling GPIO_STM32F10x.c...
+assembling startup_stm32f10x_ld.s...
+compiling system_stm32f10x.c...
+".\Objects\stm1.axf" - 34 Error(s), 0 Warning(s).
+
+<h2>Software Packages used:</h2>
+
+Package Vendor: ARM
+                https://www.keil.com/pack/ARM.CMSIS.6.1.0.pack
+                ARM.CMSIS.6.1.0
+                CMSIS (Common Microcontroller Software Interface Standard)
+   * Component: CORE Version: 6.1.0
+
+Package Vendor: Keil
+                https://www.keil.com/pack/Keil.STM32F1xx_DFP.2.4.1.pack
+                Keil.STM32F1xx_DFP.2.4.1
+                STMicroelectronics STM32F1 Series Device Support, Drivers and Examples
+   * Component: GPIO Version: 1.3
+   * Component: Startup Version: 1.0.0
+
+<h2>Collection of Component include folders:</h2>
+  ./RTE/Device/STM32F103C6
+  ./RTE/_Target_1
+  C:/Users/smartccomputer/AppData/Local/Arm/Packs/ARM/CMSIS/6.1.0/CMSIS/Core/Include
+  C:/Users/smartccomputer/AppData/Local/Arm/Packs/Keil/STM32F1xx_DFP/2.4.1/Device/Include
+  C:/Users/smartccomputer/AppData/Local/Arm/Packs/Keil/STM32F1xx_DFP/2.4.1/RTE_Driver
+
+<h2>Collection of Component Files used:</h2>
+
+   * Component: ARM::CMSIS:CORE:6.1.0
+
+   * Component: Keil::Device:GPIO:1.3
+      Source file:   RTE_Driver/GPIO_STM32F10x.c
+      Include file:  RTE_Driver/GPIO_STM32F10x.h
+
+   * Component: Keil::Device:Startup:1.0.0
+      Source file:   Device/Source/ARM/startup_stm32f10x_ld.s
+      Source file:   Device/Source/system_stm32f10x.c
+      Include file:  RTE_Driver/Config/RTE_Device.h
+      Source file:   Device/Source/ARM/STM32F1xx_OPT.s
+Target not created.
+Build Time Elapsed:  00:00:05
+</pre>
+</body>
+</html>
